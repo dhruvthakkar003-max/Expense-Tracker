@@ -106,11 +106,10 @@ th{background:#fdecec;color:var(--ink)}
 <div><label>Customer Name / Purpose</label><input id="purpose" required></div>
 <div><label>Travel KM</label><input id="km" type="number" value="0" oninput="calc()"></div>
 <div><label>Rate / KM (₹)</label><input id="rate" type="number" value="0" oninput="calc()"></div>
-<div><label>Travel Amount (₹)</label><input id="travel" type="number" value="0" readonly title="Auto-calculated from KM × Rate. Use + to add tolls/parking etc."><div id="travelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('travel')">+ Add Travel Amount</button><div class="field-attach"><button type="button" class="attach-btn" onclick="openFieldAttach('travel')">📎 Attach bill</button><span class="field-att-count" id="attCount-travel"></span></div></div>
-<div><label>Food (₹)</label><input id="food" type="number" value="0" oninput="calc()"><div id="foodExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('food')">+ Add Food Amount</button><div class="field-attach"><button type="button" class="attach-btn" onclick="openFieldAttach('food')">📎 Attach bill</button><span class="field-att-count" id="attCount-food"></span></div></div>
-<div><label>Hotel (₹)</label><input id="hotel" type="number" value="0" oninput="calc()"><div id="hotelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('hotel')">+ Add Hotel Amount</button><div class="field-attach"><button type="button" class="attach-btn" onclick="openFieldAttach('hotel')">📎 Attach bill</button><span class="field-att-count" id="attCount-hotel"></span></div></div>
-<div><label>Others (₹)</label><input id="others" type="number" value="0" oninput="calc()"><div id="othersExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('others')">+ Add Others Amount</button><div class="field-attach"><button type="button" class="attach-btn" onclick="openFieldAttach('others')">📎 Attach bill</button><span class="field-att-count" id="attCount-others"></span></div></div>
-<div><label>Payment Type</label><select id="paymentType"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select></div>
+<div><label>Travel Amount (₹)</label><input id="travel" type="number" value="0" readonly title="Auto-calculated from KM × Rate. Use + to add tolls/parking etc."><div id="travelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('travel')">+ Add Travel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-travel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('travel')">📎 Attach bill</button><span class="field-att-count" id="attCount-travel"></span></div></div>
+<div><label>Food (₹)</label><input id="food" type="number" value="0" oninput="calc()"><div id="foodExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('food')">+ Add Food Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-food" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('food')">📎 Attach bill</button><span class="field-att-count" id="attCount-food"></span></div></div>
+<div><label>Hotel (₹)</label><input id="hotel" type="number" value="0" oninput="calc()"><div id="hotelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('hotel')">+ Add Hotel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-hotel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('hotel')">📎 Attach bill</button><span class="field-att-count" id="attCount-hotel"></span></div></div>
+<div><label>Others (₹)</label><input id="others" type="number" value="0" oninput="calc()"><div id="othersExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('others')">+ Add Others Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-others" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('others')">📎 Attach bill</button><span class="field-att-count" id="attCount-others"></span></div></div>
 <div><label>Bill Available?</label><select id="bill"><option>Yes</option><option>No</option></select></div>
 <div><label>Total Amount (₹)</label><input id="total" readonly></div>
 </div>
@@ -213,7 +212,12 @@ document.getElementById('logoImg').src='data:image/png;base64,'+LOGO_B64;
 let data=JSON.parse(localStorage.getItem('expenseData')||'[]');
 data.forEach(r=>{
   if(!Array.isArray(r.attachments))r.attachments=[];
-  if(!r.paymentType)r.paymentType='Cash';
+  if(!r.paymentByCat||typeof r.paymentByCat!=='object'){
+    const p=r.paymentType||'Cash';
+    r.paymentByCat={travel:p,food:p,hotel:p,others:p};
+  }
+  ['travel','food','hotel','others'].forEach(c=>{if(!r.paymentByCat[c])r.paymentByCat[c]='Cash';});
+  if(!r.linkedCcIds||typeof r.linkedCcIds!=='object')r.linkedCcIds={};
 });
 let settings=Object.assign({manager:'',carRate:8,bikeRate:4},JSON.parse(localStorage.getItem('expenseSettings')||'{}'));
 let editingId=null;
@@ -256,19 +260,48 @@ function calc(){
 function applyRateForMode(){if(mode.value==='Car')rate.value=settings.carRate||0;else if(mode.value==='Bike')rate.value=settings.bikeRate||0;calc()}
 function loadSettingsUI(){setManager.value=settings.manager||'';setCarRate.value=settings.carRate??8;setBikeRate.value=settings.bikeRate??4;managerDisplay.value=settings.manager||''}
 function saveSettings(){settings={manager:setManager.value.trim(),carRate:+setCarRate.value||0,bikeRate:+setBikeRate.value||0};localStorage.setItem('expenseSettings',JSON.stringify(settings));managerDisplay.value=settings.manager;applyRateForMode();settingsSaved.style.display='block';setTimeout(()=>settingsSaved.style.display='none',2500)}
+function readPaymentByCat(){
+  return {
+    travel:$('pay-travel').value||'Cash',
+    food:$('pay-food').value||'Cash',
+    hotel:$('pay-hotel').value||'Cash',
+    others:$('pay-others').value||'Cash'
+  };
+}
+function setPaymentByCat(p){
+  p=p||{};
+  $('pay-travel').value=p.travel||'Cash';
+  $('pay-food').value=p.food||'Cash';
+  $('pay-hotel').value=p.hotel||'Cash';
+  $('pay-others').value=p.others||'Cash';
+}
+function paySummary(x){
+  const p=x.paymentByCat||{};
+  const cats=[['travel','Travel'],['food','Food'],['hotel','Hotel'],['others','Others']];
+  const by={};
+  cats.forEach(([c,lab])=>{
+    const v=p[c]||'Cash';
+    if(!by[v])by[v]=[];
+    by[v].push(lab);
+  });
+  const keys=Object.keys(by);
+  if(keys.length===1)return keys[0];
+  return keys.map(k=>k+': '+by[k].join('/')).join(' · ');
+}
 form.onsubmit=e=>{
   e.preventDefault();calc();
+  const paymentByCat=readPaymentByCat();
   const record={date:date.value,employee:employee.value,manager:settings.manager||'',region:region.value,from:from.value,to:to.value,purpose:purpose.value,mode:mode.value,km:+km.value||0,rate:+rate.value||0,
     travel:amtSum('travel'),travelBase:+travel.value||0,travelExtra:amtExtraEntries('travel'),
     food:amtSum('food'),foodBase:+food.value||0,foodExtra:amtExtraEntries('food'),
     hotel:amtSum('hotel'),hotelBase:+hotel.value||0,hotelExtra:amtExtraEntries('hotel'),
     others:amtSum('others'),othersBase:+others.value||0,othersExtra:amtExtraEntries('others'),
-    total:+total.value||0,paymentType:paymentType.value||'Cash',bill:bill.value,remarks:remarks.value,attachments:[],linkedCcId:null};
+    total:+total.value||0,paymentByCat,bill:bill.value,remarks:remarks.value,attachments:[],linkedCcIds:{}};
   if(editingId!==null){
     const prev=data.find(x=>x.id===editingId);
     if(prev){
       if(prev.attachments)record.attachments=prev.attachments;
-      if(prev.linkedCcId)record.linkedCcId=prev.linkedCcId;
+      if(prev.linkedCcIds)record.linkedCcIds=Object.assign({},prev.linkedCcIds);
     }
     record.id=editingId;
     data=data.map(x=>x.id===editingId?record:x);
@@ -287,39 +320,49 @@ form.onsubmit=e=>{
   resetForm();
 };
 function syncCreditCardForExpense(rec){
-  // Remove existing linked CC entry if payment is no longer Credit Card
-  if(rec.linkedCcId){
-    const stillCc=rec.paymentType==='Credit Card';
-    if(!stillCc){
-      ccData=ccData.filter(x=>x.id!==rec.linkedCcId);
-      rec.linkedCcId=null;
-      return;
+  const cats=['travel','food','hotel','others'];
+  const labels={travel:'Travel',food:'Food',hotel:'Hotel',others:'Others'};
+  if(!rec.linkedCcIds)rec.linkedCcIds={};
+  // Remove old linked entries that are no longer needed
+  const keepIds=new Set();
+  cats.forEach(cat=>{
+    const pay=(rec.paymentByCat&&rec.paymentByCat[cat])||'Cash';
+    const amt=+rec[cat]||0;
+    if(pay==='Credit Card'&&amt>0){
+      const existingId=rec.linkedCcIds[cat];
+      const cc=existingId?ccData.find(x=>x.id===existingId):null;
+      if(cc){
+        cc.month=rec.date.slice(0,7);
+        cc.date=rec.date;
+        cc.amount=amt;
+        cc.particulars=(labels[cat]+' – '+(rec.purpose||'Expense'))+' [auto]';
+        cc.linkedExpenseId=rec.id;
+        cc.linkedCat=cat;
+        keepIds.add(cc.id);
+      }else{
+        const ccId=Date.now()+Math.floor(Math.random()*1000)+cats.indexOf(cat);
+        ccData.push({
+          id:ccId,
+          month:rec.date.slice(0,7),
+          date:rec.date,
+          amount:amt,
+          particulars:(labels[cat]+' – '+(rec.purpose||'Expense'))+' [auto]',
+          linkedExpenseId:rec.id,
+          linkedCat:cat
+        });
+        rec.linkedCcIds[cat]=ccId;
+        keepIds.add(ccId);
+      }
+    }else if(rec.linkedCcIds[cat]){
+      // no longer CC for this cat
+      delete rec.linkedCcIds[cat];
     }
-    // Update linked entry
-    const cc=ccData.find(x=>x.id===rec.linkedCcId);
-    if(cc){
-      cc.month=rec.date.slice(0,7);
-      cc.date=rec.date;
-      cc.amount=rec.total;
-      cc.particulars=(rec.purpose||'Expense')+' [auto from expense]';
-      cc.linkedExpenseId=rec.id;
-      return;
-    }
-    // Linked id missing — recreate
-    rec.linkedCcId=null;
-  }
-  if(rec.paymentType==='Credit Card'){
-    const ccId=Date.now()+1;
-    ccData.push({
-      id:ccId,
-      month:rec.date.slice(0,7),
-      date:rec.date,
-      amount:rec.total,
-      particulars:(rec.purpose||'Expense')+' [auto from expense]',
-      linkedExpenseId:rec.id
-    });
-    rec.linkedCcId=ccId;
-  }
+  });
+  // Drop orphaned linked CC rows for this expense
+  ccData=ccData.filter(x=>{
+    if(x.linkedExpenseId!==rec.id)return true;
+    return keepIds.has(x.id);
+  });
 }
 function save(){localStorage.setItem('expenseData',JSON.stringify(data));render();summary()}
 ccForm.onsubmit=e=>{
@@ -344,7 +387,7 @@ function resetForm(){
   form.reset();
   employee.value='Dhruv Thakkar';region.value='West';date.valueAsDate=new Date();
   km.value=food.value=hotel.value=others.value=0;
-  paymentType.value='Cash';
+  setPaymentByCat({travel:'Cash',food:'Cash',hotel:'Cash',others:'Cash'});
   clearAmtExtras('travel');clearAmtExtras('food');clearAmtExtras('hotel');clearAmtExtras('others');
   editingId=null;
   draftAttachments=[];
@@ -398,7 +441,7 @@ function editEntry(id){
   food.value=(x.foodBase!=null?x.foodBase:x.food);
   hotel.value=(x.hotelBase!=null?x.hotelBase:x.hotel);
   others.value=(x.othersBase!=null?x.othersBase:x.others);
-  paymentType.value=x.paymentType||'Cash';
+  setPaymentByCat(x.paymentByCat||{travel:'Cash',food:'Cash',hotel:'Cash',others:'Cash'});
   bill.value=x.bill;remarks.value=x.remarks;
   managerDisplay.value=settings.manager||'';
   clearAmtExtras('travel');(x.travelExtra||[]).map(normExtra).forEach(e=>addAmtField('travel',e.amount,e.remark));
@@ -417,15 +460,18 @@ function filtered(){let q=search.value.toLowerCase();return data.filter(x=>(!ff.
 function render(){let r=filtered();count.textContent=`Showing ${r.length} of ${data.length} records`;tbody.innerHTML=r.map(x=>{
   const n=(x.attachments&&x.attachments.length)||0;
   const badge=n?`<span class="badge">${n}</span>`:'';
-  const pay=x.paymentType||'Cash';
-  const payCell=pay==='Credit Card'?`<span class="pay-cc">${esc(pay)}</span>`:esc(pay);
+  const pay=paySummary(x);
+  const payCell=pay.includes('Credit Card')?`<span class="pay-cc" title="${esc(pay)}">${esc(pay)}</span>`:`<span title="${esc(pay)}">${esc(pay)}</span>`;
   return `<tr>${[x.date,x.from,x.to,x.purpose,x.mode,x.km,x.rate,money(x.travel),money(x.food),money(x.hotel),money(x.others),money(x.total)].map(v=>`<td>${esc(v)}</td>`).join('')}<td>${payCell}</td><td>${esc(x.bill)}</td><td>${esc(x.remarks)}</td><td style="white-space:nowrap"><button class="secondary" onclick="editEntry(${x.id})">Edit</button> <button class="danger" onclick="del(${x.id})">Delete</button> <button class="attach-btn" onclick="openAttachModal(${x.id})">📎 Attach${badge}</button></td></tr>`;
 }).join('')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
 function del(id){
   if(!confirm('Delete this expense?'))return;
   const rec=data.find(x=>x.id===id);
-  if(rec&&rec.linkedCcId){ccData=ccData.filter(x=>x.id!==rec.linkedCcId);ccSave();}
+  if(rec){
+    ccData=ccData.filter(x=>x.linkedExpenseId!==id);
+    ccSave();
+  }
   data=data.filter(x=>x.id!==id);
   if(editingId===id){editingId=null;resetForm()}
   if(attachRecordId===id)closeAttachModal();
@@ -660,7 +706,7 @@ async function exportExcel(){
   const dataStartRow=headerRow.number+1;
   const extraDefs=[['travelExtra',8,'↳ Travel (extra)'],['foodExtra',9,'↳ Food (extra)'],['hotelExtra',10,'↳ Hotel (extra)'],['othersExtra',11,'↳ Others (extra)']];
   r.forEach(x=>{
-    ws.addRow([x.date,x.from,x.to,x.purpose,x.mode,x.km,x.rate,x.travel,x.food,x.hotel,x.others,x.total,x.paymentType||'Cash',x.bill,x.remarks]);
+    ws.addRow([x.date,x.from,x.to,x.purpose,x.mode,x.km,x.rate,x.travel,x.food,x.hotel,x.others,x.total,paySummary(x),x.bill,x.remarks]);
     extraDefs.forEach(([key,col,label])=>{
       (x[key]||[]).map(normExtra).forEach(entry=>{
         if(!entry.amount)return;
