@@ -106,10 +106,10 @@ th{background:#fdecec;color:var(--ink)}
 <div><label>Customer Name / Purpose</label><input id="purpose" required></div>
 <div><label>Travel KM</label><input id="km" type="number" value="0" oninput="calc()"></div>
 <div><label>Rate / KM (₹)</label><input id="rate" type="number" value="0" oninput="calc()"></div>
-<div><label>Travel Amount (₹)</label><input id="travel" type="number" value="0" readonly title="Auto-calculated from KM × Rate. Use + to add tolls/parking etc."><div id="travelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('travel')">+ Add Travel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-travel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('travel')">📎 Attach bill</button><span class="field-att-count" id="attCount-travel"></span></div></div>
-<div><label>Food (₹)</label><input id="food" type="number" value="0" oninput="calc()"><div id="foodExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('food')">+ Add Food Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-food" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('food')">📎 Attach bill</button><span class="field-att-count" id="attCount-food"></span></div></div>
-<div><label>Hotel (₹)</label><input id="hotel" type="number" value="0" oninput="calc()"><div id="hotelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('hotel')">+ Add Hotel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-hotel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('hotel')">📎 Attach bill</button><span class="field-att-count" id="attCount-hotel"></span></div></div>
-<div><label>Others (₹)</label><input id="others" type="number" value="0" oninput="calc()"><div id="othersExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('others')">+ Add Others Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-others" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('others')">📎 Attach bill</button><span class="field-att-count" id="attCount-others"></span></div></div>
+<div><label>Travel Amount (₹)</label><input id="travel" type="number" value="0" readonly title="Auto-calculated from KM × Rate. Use + to add tolls/parking etc."><div id="travelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('travel')">+ Add Travel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-travel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="">—</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('travel')">📎 Attach bill</button><span class="field-att-count" id="attCount-travel"></span></div></div>
+<div><label>Food (₹)</label><input id="food" type="number" value="0" oninput="calc()"><div id="foodExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('food')">+ Add Food Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-food" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="">—</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('food')">📎 Attach bill</button><span class="field-att-count" id="attCount-food"></span></div></div>
+<div><label>Hotel (₹)</label><input id="hotel" type="number" value="0" oninput="calc()"><div id="hotelExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('hotel')">+ Add Hotel Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-hotel" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="">—</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('hotel')">📎 Attach bill</button><span class="field-att-count" id="attCount-hotel"></span></div></div>
+<div><label>Others (₹)</label><input id="others" type="number" value="0" oninput="calc()"><div id="othersExtraWrap"></div><button type="button" class="addBtn" onclick="addAmtField('others')">+ Add Others Amount</button><div class="field-attach"><label style="margin:0;font-weight:normal;font-size:11px">Pay</label><select id="pay-others" style="width:auto;min-width:110px;padding:5px 8px;font-size:12px"><option value="">—</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Credit Card">Credit Card</option></select><button type="button" class="attach-btn" onclick="openFieldAttach('others')">📎 Attach bill</button><span class="field-att-count" id="attCount-others"></span></div></div>
 <div><label>Bill Available?</label><select id="bill"><option>Yes</option><option>No</option></select></div>
 <div><label>Total Amount (₹)</label><input id="total" readonly></div>
 </div>
@@ -213,10 +213,10 @@ let data=JSON.parse(localStorage.getItem('expenseData')||'[]');
 data.forEach(r=>{
   if(!Array.isArray(r.attachments))r.attachments=[];
   if(!r.paymentByCat||typeof r.paymentByCat!=='object'){
-    const p=r.paymentType||'Cash';
+    const p=r.paymentType||'';
     r.paymentByCat={travel:p,food:p,hotel:p,others:p};
   }
-  ['travel','food','hotel','others'].forEach(c=>{if(!r.paymentByCat[c])r.paymentByCat[c]='Cash';});
+  ['travel','food','hotel','others'].forEach(c=>{if(r.paymentByCat[c]==null)r.paymentByCat[c]='';});
   if(!r.linkedCcIds||typeof r.linkedCcIds!=='object')r.linkedCcIds={};
 });
 let settings=Object.assign({manager:'',carRate:8,bikeRate:4},JSON.parse(localStorage.getItem('expenseSettings')||'{}'));
@@ -262,25 +262,32 @@ function loadSettingsUI(){setManager.value=settings.manager||'';setCarRate.value
 function saveSettings(){settings={manager:setManager.value.trim(),carRate:+setCarRate.value||0,bikeRate:+setBikeRate.value||0};localStorage.setItem('expenseSettings',JSON.stringify(settings));managerDisplay.value=settings.manager;applyRateForMode();settingsSaved.style.display='block';setTimeout(()=>settingsSaved.style.display='none',2500)}
 function readPaymentByCat(){
   return {
-    travel:$('pay-travel').value||'Cash',
-    food:$('pay-food').value||'Cash',
-    hotel:$('pay-hotel').value||'Cash',
-    others:$('pay-others').value||'Cash'
+    travel:$('pay-travel').value||'',
+    food:$('pay-food').value||'',
+    hotel:$('pay-hotel').value||'',
+    others:$('pay-others').value||''
   };
 }
 function setPaymentByCat(p){
   p=p||{};
-  $('pay-travel').value=p.travel||'Cash';
-  $('pay-food').value=p.food||'Cash';
-  $('pay-hotel').value=p.hotel||'Cash';
-  $('pay-others').value=p.others||'Cash';
+  $('pay-travel').value=p.travel||'';
+  $('pay-food').value=p.food||'';
+  $('pay-hotel').value=p.hotel||'';
+  $('pay-others').value=p.others||'';
 }
 function paySummary(x){
+  // Only fields that have an amount AND a selected payment type
   const p=x.paymentByCat||{};
-  const short=v=>(v==='Credit Card'?'Card':(v||'Cash'));
-  const vals=['travel','food','hotel','others'].map(c=>short(p[c]));
-  const uniq=[...new Set(vals)];
-  return uniq.length===1?uniq[0]:'Mixed';
+  const short=v=>{
+    if(!v)return '';
+    if(v==='Credit Card')return 'Card';
+    return v;
+  };
+  const vals=['travel','food','hotel','others']
+    .filter(c=>(+x[c]||0)>0)
+    .map(c=>short(p[c]))
+    .filter(Boolean);
+  return [...new Set(vals)].join(', ');
 }
 form.onsubmit=e=>{
   e.preventDefault();calc();
@@ -320,7 +327,7 @@ function syncCreditCardForExpense(rec){
   // Remove old linked entries that are no longer needed
   const keepIds=new Set();
   cats.forEach(cat=>{
-    const pay=(rec.paymentByCat&&rec.paymentByCat[cat])||'Cash';
+    const pay=(rec.paymentByCat&&rec.paymentByCat[cat])||'';
     const amt=+rec[cat]||0;
     if(pay==='Credit Card'&&amt>0){
       const existingId=rec.linkedCcIds[cat];
@@ -381,7 +388,7 @@ function resetForm(){
   form.reset();
   employee.value='Dhruv Thakkar';region.value='West';date.valueAsDate=new Date();
   km.value=food.value=hotel.value=others.value=0;
-  setPaymentByCat({travel:'Cash',food:'Cash',hotel:'Cash',others:'Cash'});
+  setPaymentByCat({travel:'',food:'',hotel:'',others:''});
   clearAmtExtras('travel');clearAmtExtras('food');clearAmtExtras('hotel');clearAmtExtras('others');
   editingId=null;
   draftAttachments=[];
@@ -435,7 +442,7 @@ function editEntry(id){
   food.value=(x.foodBase!=null?x.foodBase:x.food);
   hotel.value=(x.hotelBase!=null?x.hotelBase:x.hotel);
   others.value=(x.othersBase!=null?x.othersBase:x.others);
-  setPaymentByCat(x.paymentByCat||{travel:'Cash',food:'Cash',hotel:'Cash',others:'Cash'});
+  setPaymentByCat(x.paymentByCat||{travel:'',food:'',hotel:'',others:''});
   bill.value=x.bill;remarks.value=x.remarks;
   managerDisplay.value=settings.manager||'';
   clearAmtExtras('travel');(x.travelExtra||[]).map(normExtra).forEach(e=>addAmtField('travel',e.amount,e.remark));
@@ -455,7 +462,7 @@ function render(){let r=filtered();count.textContent=`Showing ${r.length} of ${d
   const n=(x.attachments&&x.attachments.length)||0;
   const badge=n?`<span class="badge">${n}</span>`:'';
   const pay=paySummary(x);
-  const payCell=(pay==='Card'||pay==='Mixed')?`<span class="pay-cc">${esc(pay)}</span>`:esc(pay);
+  const payCell=pay.includes('Card')?`<span class="pay-cc">${esc(pay)}</span>`:esc(pay);
   return `<tr>${[x.date,x.from,x.to,x.purpose,x.mode,x.km,x.rate,money(x.travel),money(x.food),money(x.hotel),money(x.others),money(x.total)].map(v=>`<td>${esc(v)}</td>`).join('')}<td>${payCell}</td><td>${esc(x.bill)}</td><td>${esc(x.remarks)}</td><td style="white-space:nowrap"><button class="secondary" onclick="editEntry(${x.id})">Edit</button> <button class="danger" onclick="del(${x.id})">Delete</button> <button class="attach-btn" onclick="openAttachModal(${x.id})">📎 Attach${badge}</button></td></tr>`;
 }).join('')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
