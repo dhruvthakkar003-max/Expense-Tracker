@@ -277,16 +277,10 @@ function setPaymentByCat(p){
 }
 function paySummary(x){
   const p=x.paymentByCat||{};
-  const cats=[['travel','Travel'],['food','Food'],['hotel','Hotel'],['others','Others']];
-  const by={};
-  cats.forEach(([c,lab])=>{
-    const v=p[c]||'Cash';
-    if(!by[v])by[v]=[];
-    by[v].push(lab);
-  });
-  const keys=Object.keys(by);
-  if(keys.length===1)return keys[0];
-  return keys.map(k=>k+': '+by[k].join('/')).join(' · ');
+  const short=v=>(v==='Credit Card'?'Card':(v||'Cash'));
+  const vals=['travel','food','hotel','others'].map(c=>short(p[c]));
+  const uniq=[...new Set(vals)];
+  return uniq.length===1?uniq[0]:'Mixed';
 }
 form.onsubmit=e=>{
   e.preventDefault();calc();
@@ -461,7 +455,7 @@ function render(){let r=filtered();count.textContent=`Showing ${r.length} of ${d
   const n=(x.attachments&&x.attachments.length)||0;
   const badge=n?`<span class="badge">${n}</span>`:'';
   const pay=paySummary(x);
-  const payCell=pay.includes('Credit Card')?`<span class="pay-cc" title="${esc(pay)}">${esc(pay)}</span>`:`<span title="${esc(pay)}">${esc(pay)}</span>`;
+  const payCell=(pay==='Card'||pay==='Mixed')?`<span class="pay-cc">${esc(pay)}</span>`:esc(pay);
   return `<tr>${[x.date,x.from,x.to,x.purpose,x.mode,x.km,x.rate,money(x.travel),money(x.food),money(x.hotel),money(x.others),money(x.total)].map(v=>`<td>${esc(v)}</td>`).join('')}<td>${payCell}</td><td>${esc(x.bill)}</td><td>${esc(x.remarks)}</td><td style="white-space:nowrap"><button class="secondary" onclick="editEntry(${x.id})">Edit</button> <button class="danger" onclick="del(${x.id})">Delete</button> <button class="attach-btn" onclick="openAttachModal(${x.id})">📎 Attach${badge}</button></td></tr>`;
 }).join('')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
