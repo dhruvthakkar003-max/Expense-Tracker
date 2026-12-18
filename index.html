@@ -80,7 +80,7 @@ th{background:#fdecec;color:var(--ink)}
 <body>
 <header>
 <img id="logoImg" alt="Aztec Fluids & Machinery Ltd.">
-<div class="htext"><h2 style="margin:0">Expense Manager</h2><small>Daily expense entry • Local storage • Excel export</small></div>
+<div class="htext"><h2 style="margin:0">Expense Manager</h2><small>Daily expense entry • Local storage • Excel export • v10</small></div>
 <button id="installAppBtn" class="secondary" style="display:none" onclick="installExpenseApp()">Install App</button>
 </header>
 <main>
@@ -842,5 +842,11 @@ loadSettingsUI();applyRateForMode();calc();render();ccRender();summary();updateF
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById('installAppBtn');if(b)b.style.display='inline-block';});
 async function installExpenseApp(){if(!deferredInstallPrompt){alert('Open this app from its HTTPS website in Chrome, then choose Install app from the browser menu.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js'));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js').then(reg=>{
+    reg.update();
+    setInterval(()=>reg.update(),60*60*1000);
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+});
 </script></body></html>
